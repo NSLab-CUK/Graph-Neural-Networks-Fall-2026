@@ -1,0 +1,38 @@
+<!-- Pop-up viewer for slide PDFs; links rendered by link.html carry data-pdf -->
+<dialog class="pdf-viewer" id="pdf-viewer" aria-labelledby="pdf-viewer-title">
+  <div class="pdf-viewer-bar">
+    <h2 class="pdf-viewer-title" id="pdf-viewer-title"></h2>
+    <a class="pdf-viewer-action" id="pdf-viewer-open" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> New tab</a>
+    <a class="pdf-viewer-action" id="pdf-viewer-github" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+    <button type="button" class="pdf-viewer-close" id="pdf-viewer-close" aria-label="Close slides">&times;</button>
+  </div>
+  <iframe class="pdf-viewer-frame" id="pdf-viewer-frame" title="Slides"></iframe>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById('pdf-viewer');
+  if (!dialog || typeof dialog.showModal !== 'function') return;  // old browsers just follow the link
+  var frame = document.getElementById('pdf-viewer-frame');
+  var title = document.getElementById('pdf-viewer-title');
+  // Phones and tablets render PDFs inside an iframe poorly, so open them in a new tab there
+  var small = window.matchMedia('(max-width: 700px), (pointer: coarse)');
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a.pdf-link');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    var src = link.getAttribute('data-pdf');
+    if (small.matches) { window.open(src, '_blank', 'noopener'); return; }
+    title.textContent = link.getAttribute('data-title') || link.textContent;
+    document.getElementById('pdf-viewer-open').href = src;
+    document.getElementById('pdf-viewer-github').href = link.href;
+    frame.src = src;
+    dialog.showModal();
+  });
+
+  document.getElementById('pdf-viewer-close').addEventListener('click', function () { dialog.close(); });
+  // Clicking the backdrop (outside the panel) closes the viewer
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', function () { frame.src = 'about:blank'; });
+})();
+</script>

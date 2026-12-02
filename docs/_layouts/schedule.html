@@ -98,7 +98,7 @@ layout: default
                     <span class="week-tag ev-assignment">Exam</span>
                     <span class="week-when">{{ special.title }}</span>
                     <span class="week-links">
-                    {% for link in special.links %}{% include link.html link=link %}{% endfor %}
+                    {% for link in special.links %}{% include link.html link=link title=special.title %}{% endfor %}
                     </span>
                 </li>
             </ul>
@@ -118,7 +118,7 @@ layout: default
                     <span class="week-when">{{ lec_date | date: '%a, %b %-d' }} · {{ lecture_time }}</span>
                     <span class="week-links">
                     {% if lecture %}
-                    {% for link in lecture.links %}{% unless link.name contains 'practice' %}{% include link.html link=link %}{% endunless %}{% endfor %}
+                    {% for link in lecture.links %}{% unless link.name contains 'practice' %}{% include link.html link=link title=lecture.title %}{% endunless %}{% endfor %}
                     {% else %}<span class="week-pending">Materials will be posted</span>{% endif %}
                     </span>
                 </li>

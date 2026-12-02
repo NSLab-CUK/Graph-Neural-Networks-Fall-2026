@@ -1,6 +1,6 @@
 
     {% if include.lecture.links %}
     {% for link in include.lecture.links %}
-    {% if link.url contains 'colab.research.google.com' %}{% include link.html link=link %}{% else %}[{% include link.html link=link %}]{% endif %}
+    {% if link.url contains 'colab.research.google.com' %}{% include link.html link=link %}{% else %}[{% include link.html link=link title=include.lecture.title %}]{% endif %}
     {% endfor %}
     {% endif %}

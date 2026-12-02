@@ -12,6 +12,7 @@ permalink: /materials/
 
 ## Repository Layout
 
+* `W*/Slides_*.pdf`: lecture slides (`W1/Slides_0.pdf` is the orientation); open them from the [Schedule]({{ site.baseurl }}/schedule/) page
 * `W*/SampleCode_*.ipynb`: code samples used in the lectures on every Tuesday
 * `W*/PracticeCode_*.ipynb`: practices on every Thursday
 * `W*/Assignment_*.ipynb`: weekly assignments (submit through e-class by the next Wednesday)
