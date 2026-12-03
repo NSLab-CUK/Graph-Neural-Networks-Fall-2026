@@ -3,8 +3,8 @@
 {%- if include.link.url contains 'colab.research.google.com' -%}
 <a class="colab-link" title="Open {{ label }} in Colab" href="{% include url.html url=include.link.url %}"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open {{ label }} in Colab"></a>
 {%- elsif include.link.url contains 'github.com/' and include.link.url contains '/blob/' and include.link.url contains '.pdf' -%}
-{%- comment -%} jsDelivr serves repo files as application/pdf, so browsers render them inline {%- endcomment -%}
-{%- assign pdf_src = include.link.url | replace_first: 'https://github.com/', 'https://cdn.jsdelivr.net/gh/' | replace_first: '/blob/', '@' -%}
+{%- comment -%} raw.githubusercontent.com allows CORS; the viewer re-types the bytes as application/pdf {%- endcomment -%}
+{%- assign pdf_src = include.link.url | replace_first: 'https://github.com/', 'https://raw.githubusercontent.com/' | replace_first: '/blob/', '/' -%}
 <a class="pdf-link" title="View {{ include.link.name }}" href="{{ include.link.url }}" data-pdf="{{ pdf_src }}" data-title="{% if include.title %}{{ include.title | escape }} · {% endif %}{{ include.link.name }}"><i class="far fa-file-pdf" aria-hidden="true"></i> {{ include.link.name }}</a>
 {%- else -%}
 <a title="Open {{ include.link.name }}" href="{% include url.html url=include.link.url %}">{{ include.link.name }}</a>
